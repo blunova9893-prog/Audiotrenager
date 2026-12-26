@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Буквица: Слух-Орфо — аудиотренажёр (диктант на слух), 5–9 классы</title>
+<style>
+  :root{
+    --ink:#3a2a16; --ink2:#75603c; --paper:#f7ecd2; --card:rgba(255,251,238,.97);
+    --coral:#a03d20; --coral2:#7e2d15; --teal:#5f7328; --tealD:#43561a;
+    --amber:#b8860b; --amberBg:#f7ead0; --line:#c8a468;
+    --bad:#b3261e; --badBg:#fdf0ec; --good:#2e6b34; --goodBg:#eef5e4;
+    --radius:16px; --shadow:0 10px 28px rgba(74,47,20,.22);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background-color:#efe3c8;
+    background-image:linear-gradient(rgba(250,244,222,.42),rgba(250,244,222,.42)),url("%%BG%%");
+    background-size:cover; background-position:center top; background-attachment:fixed;
+    min-height:100vh;
+  }
+  button{font-family:inherit; cursor:pointer}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+  .topbar{
+    max-width:1180px; margin:0 auto; padding:24px 22px 4px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .logo{
+    width:66px; height:66px; border-radius:50%; flex:0 0 auto;
+    background:radial-gradient(circle at 35% 30%, #c25a38, #7e2d15);
+    color:#ffd98a; display:flex; align-items:center; justify-content:center;
+    font-family:Georgia,"Times New Roman",serif; font-size:40px; font-weight:700;
+    box-shadow:0 6px 16px rgba(90,45,21,.45), inset 0 0 0 3px rgba(255,217,138,.35);
+    transform:rotate(-3deg);
+  }
+  .topbar h1{margin:0; font-size:clamp(24px,3.4vw,36px); color:#4a2f14; text-shadow:0 1px 0 rgba(255,251,238,.8)}
+  .topbar h1 .thin{color:var(--coral2)}
+  .topbar p{margin:4px 0 0; color:#5f4a28; font-size:15px; font-weight:600}
+  .badges{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+  .badge{
+    background:rgba(255,251,238,.92); border:1.5px solid var(--line); border-radius:999px;
+    padding:7px 14px; font-size:13px; font-weight:700; color:#5f4a28;
+  }
+  .badge.hot{background:#4a2f14; color:#ffd98a; border-color:#4a2f14}
+  .layout{
+    max-width:1180px; margin:0 auto; padding:18px 22px 30px;
+    display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:22px; align-items:start;
+  }
+  .card{
+    background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px; margin-bottom:22px;
+  }
+  .card h2{margin:0 0 6px; font-size:21px; color:#4a2f14}
+  .card h3{margin:0 0 10px; font-size:16px; color:#4a2f14}
+  .sub{color:var(--ink2); font-size:14px; margin:0 0 14px; line-height:1.5}
+  .step-label{
+    font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--tealD); margin:18px 0 8px; font-family:Georgia,serif;
+  }
+  .step-label:first-of-type{margin-top:4px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    border:2px solid var(--line); background:#fffdf6; color:var(--ink);
+    border-radius:999px; padding:9px 16px; font-size:15px; font-weight:700;
+    transition:all .15s;
+  }
+  .chip:hover{border-color:var(--amber); transform:translateY(-1px)}
+  .chip.active{background:#4a2f14; color:#ffd98a; border-color:#4a2f14}
+  .modes{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .mode-card{
+    text-align:left; border:2px solid var(--line); background:#fffdf8; border-radius:14px;
+    padding:14px 16px; transition:all .15s;
+  }
+  .mode-card:hover{border-color:var(--amber); transform:translateY(-2px)}
+  .mode-card.active{border-color:var(--coral); background:#fbf0e2; box-shadow:0 6px 16px rgba(126,45,21,.18)}
+  .mode-card .ic{font-size:24px; display:block; margin-bottom:6px}
+  .mode-card b{font-size:15px; display:block}
+  .mode-card span{font-size:13px; color:var(--ink2); line-height:1.35; display:block; margin-top:3px}
+  .settings-row{display:flex; flex-wrap:wrap; gap:22px; align-items:flex-end; margin-top:6px}
+  .settings-row .group{flex:1 1 220px}
+  input[type=range]{width:100%; accent-color:var(--coral); height:6px}
+  .range-val{font-weight:800; color:var(--coral2); font-size:14px}
+  .seg{display:flex; gap:6px}
+  .seg button{
+    flex:1; border:2px solid var(--line); background:#fffdf6; border-radius:10px;
+    padding:9px 0; font-weight:800; font-size:15px; color:var(--ink);
+  }
+  .seg button.active{background:var(--coral); border-color:var(--coral); color:#fff}
+  .switch-row{display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:var(--ink2)}
+  .switch-row input{width:20px; height:20px; accent-color:var(--teal)}
+
+  /* ===== Уроки с живым голосом ===== */
+  .lessons-head{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap}
+  .lessons-head .grow{flex:1 1 420px}
+  .live-pill{
+    background:var(--goodBg); border:1.5px solid #b9d29a; color:var(--tealD);
+    border-radius:999px; padding:8px 16px; font-weight:800; font-size:14px; white-space:nowrap;
+  }
+  .lesson-card{
+    border:2px solid var(--line); border-radius:14px; padding:18px; margin-top:16px;
+    background:#fffdf6; box-shadow:0 4px 14px rgba(90,58,20,.08);
+  }
+  .lesson-top{display:flex; align-items:center; gap:14px}
+  .lesson-num{
+    width:44px; height:44px; border-radius:50%; flex:0 0 auto;
+    background:radial-gradient(circle at 35% 30%, #c25a38, #7e2d15); color:#ffd98a;
+    display:flex; align-items:center; justify-content:center;
+    font-family:Georgia,serif; font-size:20px; font-weight:700;
+  }
+  .lesson-head h3{margin:0; font-size:18px}
+  .lesson-head p{margin:2px 0 0; color:var(--ink2); font-size:13px}
+  .lesson-card audio{width:100%; margin:12px 0 4px; height:44px}
+  .lesson-inputs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .lesson-field{display:flex; gap:8px; align-items:center}
+  .lesson-field.wide{grid-column:1 / -1}
+  .lesson-field .n{font-weight:800; color:var(--coral2); width:28px; text-align:right; flex:0 0 auto; font-size:14px}
+  .lesson-field input,.lesson-field textarea{
+    flex:1; padding:10px 12px; border:2px solid var(--line); border-radius:10px;
+    font-size:17px; font-family:Georgia,serif; background:#fff; color:var(--ink); outline:none; min-width:0;
+  }
+  .lesson-field textarea{font-family:inherit; font-size:16px; resize:vertical}
+  .lesson-field input:focus,.lesson-field textarea:focus{border-color:var(--teal)}
+  .lesson-field input.good,.lesson-field textarea.good{border-color:var(--good); background:var(--goodBg)}
+  .lesson-field input.bad,.lesson-field textarea.bad{border-color:var(--bad); background:var(--badBg)}
+  .lesson-result{margin-top:14px}
+  .lesson-score{
+    border-radius:12px; padding:12px 16px; font-weight:800; font-size:16px; margin-bottom:10px;
+    border:2px solid;
+  }
+  .lesson-score.good{background:var(--goodBg); border-color:#a9dcc0; color:#14532d}
+  .lesson-score.mid{background:var(--amberBg); border-color:#e8cd8f; color:#6d4c00}
+  .lesson-score.bad{background:var(--badBg); border-color:#f0b3aa; color:#7a1d14}
+  .lesson-rows{font-size:15px; line-height:1.55}
+  .lesson-rows .row{padding:7px 10px; border-radius:8px; margin-bottom:4px; background:rgba(255,251,238,.7)}
+  .lesson-rows .row.wrong{background:var(--badBg)}
+  .lesson-rows .your{color:var(--bad); text-decoration:line-through; margin-right:6px}
+  .lesson-rows .expl{color:var(--ink2); font-size:13.5px; display:block; margin-left:34px}
+
+  /* trainer */
+  .trainer-head{display:flex; align-items:center; gap:16px; margin-bottom:16px}
+  .trainer-head .grow{flex:1}
+  #sessionMeta{font-weight:700; font-size:15px}
+  #sessionSub{color:var(--ink2); font-size:13px; margin-top:2px}
+  .score-pill{
+    background:var(--amberBg); border:1.5px solid #dfc084; color:#7a5410;
+    border-radius:999px; padding:8px 16px; font-weight:800; font-size:15px; white-space:nowrap;
+  }
+  .progress{height:12px; background:#eadfc2; border-radius:99px; overflow:hidden; margin-top:10px}
+  #progressBar{height:100%; width:0%; background:linear-gradient(90deg,var(--teal),#8aa04a); border-radius:99px; transition:width .35s}
+  .start-panel{text-align:center; padding:26px 10px 8px}
+  .start-panel .big-ear{font-size:64px; display:block; margin-bottom:8px}
+  .start-panel p{color:var(--ink2); max-width:560px; margin:8px auto 20px; line-height:1.5; font-size:15px}
+  .btn-primary{
+    background:linear-gradient(145deg,#a8441f,var(--coral2)); color:#ffe9c4; border:none;
+    border-radius:999px; padding:16px 34px; font-size:18px; font-weight:800;
+    box-shadow:0 10px 22px rgba(126,45,21,.35); transition:transform .15s;
+  }
+  .btn-primary:hover{transform:translateY(-2px) scale(1.02)}
+  .pulse-btn{animation:pulseBtn 1.2s ease-in-out infinite}
+  @keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .btn-ghost{
+    background:#fffdf6; border:2px solid var(--line); color:var(--ink); border-radius:999px;
+    padding:11px 20px; font-size:15px; font-weight:700;
+  }
+  .btn-ghost:hover{border-color:#8a6a35}
+  .btn-teal{
+    background:var(--teal); color:#fff; border:none; border-radius:999px;
+    padding:13px 26px; font-size:16px; font-weight:800;
+  }
+  .btn-teal:hover{background:var(--tealD)}
+  .player{display:flex; gap:18px; align-items:center; background:#fffdf6; border:2px dashed #d9bd85; border-radius:16px; padding:16px 18px; flex-wrap:wrap}
+  .btn-play{
+    width:88px; height:88px; border-radius:50%; border:none; flex:0 0 auto;
+    background:radial-gradient(circle at 35% 30%, #c25a38, #7e2d15);
+    color:#ffd98a; font-size:36px; box-shadow:0 10px 24px rgba(126,45,21,.4);
+    transition:transform .15s; display:flex; align-items:center; justify-content:center;
+  }
+  .btn-play:hover{transform:scale(1.06)}
+  .btn-play.pulsing{animation:pulse 1.1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 10px 24px rgba(126,45,21,.4)}50%{box-shadow:0 10px 36px rgba(126,45,21,.8)}}
+  .player-controls{display:flex; flex-wrap:wrap; gap:8px; flex:1 1 260px}
+  .ctl-btn{
+    border:2px solid var(--line); background:#fffdf6; border-radius:12px; padding:10px 14px;
+    font-size:14px; font-weight:700; display:inline-flex; align-items:center; gap:7px; color:var(--ink);
+  }
+  .ctl-btn:hover{border-color:var(--teal)}
+  .voice-select{
+    max-width:250px; border:2px solid var(--line); border-radius:12px; padding:9px 10px;
+    font-size:14px; font-weight:600; background:#fffdf6; color:var(--ink);
+  }
+  .prompt-box{text-align:center; padding:26px 10px 6px}
+  .prompt-q{font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--tealD); margin-bottom:10px}
+  .big-word{
+    font-family:Georgia,"Times New Roman",serif; font-size:clamp(38px,6vw,58px);
+    font-weight:700; letter-spacing:2px; line-height:1.25; word-break:break-word; color:#4a2f14;
+  }
+  .blank-slot{
+    display:inline-block; min-width:1.05em; text-align:center; color:var(--coral2);
+    border-bottom:5px dashed var(--coral); background:var(--amberBg); border-radius:8px 8px 0 0;
+    padding:0 .08em; margin:0 .02em;
+  }
+  .hidden-word{font-size:clamp(30px,5vw,44px); letter-spacing:10px; color:#c3ab7d; font-weight:700}
+  .letter-squares{display:flex; justify-content:center; gap:5px; flex-wrap:wrap; margin-top:6px}
+  .letter-squares i{
+    width:26px; height:34px; border:2px solid var(--line); border-radius:8px; background:#fffdf6;
+    display:flex; align-items:center; justify-content:center; font-style:normal; color:#b39b6b; font-size:13px; font-weight:800;
+  }
+  .letter-squares i.space{border-color:transparent; background:transparent; width:14px}
+  .options{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin:22px 0 6px}
+  .opt-btn{
+    width:96px; height:96px; border-radius:18px; border:3px solid var(--line); background:#fffdf6;
+    font-family:Georgia,serif; font-size:44px; font-weight:700; color:var(--ink); transition:all .15s;
+  }
+  .opt-btn:hover{border-color:var(--coral); transform:translateY(-3px)}
+  .opt-btn.correct{background:var(--goodBg); border-color:var(--good); color:var(--good)}
+  .opt-btn.wrong{background:var(--badBg); border-color:var(--bad); color:var(--bad); animation:shake .35s}
+  .opt-btn:disabled{cursor:default; opacity:.95}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .answer-row{display:flex; gap:10px; justify-content:center; align-items:stretch; flex-wrap:wrap; margin-top:18px}
+  .answer-input{
+    flex:1 1 320px; max-width:520px; font-size:24px; font-weight:700; padding:14px 18px;
+    border:3px solid var(--line); border-radius:14px; outline:none; font-family:Georgia,serif; text-align:center;
+    background:#fffdf6; color:var(--ink);
+  }
+  .answer-input:focus{border-color:var(--teal)}
+  .answer-input.good{border-color:var(--good); background:var(--goodBg)}
+  .answer-input.bad{border-color:var(--bad); background:var(--badBg)}
+  textarea.answer-input{text-align:left; font-family:inherit; font-size:19px; line-height:1.5; resize:vertical; min-height:78px}
+  .feedback{
+    margin-top:18px; border-radius:14px; padding:16px 18px; font-size:16px; line-height:1.5;
+    border:2px solid; display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;
+  }
+  .feedback.good{background:var(--goodBg); border-color:#a9dcc0; color:#14532d}
+  .feedback.bad{background:var(--badBg); border-color:#f0b3aa; color:#7a1d14}
+  .feedback .mark{font-size:26px; line-height:1}
+  .feedback .fb-main{flex:1 1 320px}
+  .feedback .explain{background:rgba(255,255,255,.65); border-radius:10px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .correct-letter{
+    background:var(--teal); color:#fff; border-radius:10px; padding:0 .12em;
+    box-shadow:0 3px 0 var(--tealD);
+  }
+  .word-diff .w-wrong{background:#f6cfc8; border-radius:6px; padding:0 4px; text-decoration:line-through; text-decoration-color:var(--bad)}
+  .word-diff .w-right{background:#cfe6b8; border-radius:6px; padding:0 4px; font-weight:700}
+  .next-row{display:flex; justify-content:center; margin-top:18px}
+
+  .result-panel{text-align:center; padding:14px 6px 4px}
+  .stars{font-size:52px; color:var(--amber); letter-spacing:8px; line-height:1}
+  .result-stats{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:18px 0}
+  .stat-chip{background:#fffdf6; border:2px solid var(--line); border-radius:14px; padding:12px 20px; min-width:120px}
+  .stat-chip b{display:block; font-size:24px}
+  .stat-chip span{font-size:12px; color:var(--ink2); font-weight:700; text-transform:uppercase; letter-spacing:.08em}
+  .mistake-list{text-align:left; max-width:560px; margin:16px auto; background:#fffdf6; border:2px solid var(--line); border-radius:14px; padding:14px 20px}
+  .mistake-list li{margin:7px 0; font-size:16px}
+  .mistake-list .corr{font-weight:800; color:var(--tealD)}
+
+  .howto ol{margin:0; padding-left:20px; line-height:1.55; font-size:14.5px; color:var(--ink2)}
+  .howto ol b{color:var(--ink)}
+  .rule-card{background:linear-gradient(160deg,#4a2f14,#6b4a22); color:#fff; border-color:#8a6a35}
+  .rule-card h3{color:#ffd98a}
+  .rule-card p{font-size:14.5px; line-height:1.6; margin:0 0 10px; color:#f3e7cf}
+  .rule-card .tip{background:rgba(255,217,138,.16); border:1px solid rgba(255,217,138,.45); border-radius:12px; padding:10px 12px; font-size:13.5px}
+  .stats-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .mini-stat{background:#fffdf6; border:2px solid var(--line); border-radius:12px; padding:10px; text-align:center}
+  .mini-stat b{font-size:22px; display:block}
+  .mini-stat span{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--ink2)}
+  .mini-stat .flame{color:var(--coral2)}
+  .mini-mistakes{font-size:14px; color:var(--ink2); line-height:1.7}
+  .mini-mistakes .corr{font-weight:800; color:var(--bad); font-family:Georgia,serif; font-size:16px}
+  footer{max-width:1180px; margin:0 auto; padding:0 22px 30px; color:#5f4a28; font-size:13px; line-height:1.5; font-weight:600}
+  #toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,80px); opacity:0;
+    background:#4a2f14; color:#ffe9c4; padding:14px 22px; border-radius:14px; font-size:15px; font-weight:600;
+    box-shadow:0 14px 34px rgba(60,35,10,.4); transition:all .3s; z-index:99; max-width:min(92vw,560px); text-align:center;
+  }
+  #toast.show{transform:translate(-50%,0); opacity:1}
+  @media (max-width:960px){
+    .layout{grid-template-columns:1fr}
+    .modes{grid-template-columns:1fr}
+    .badges{margin-left:0}
+    .lesson-inputs{grid-template-columns:1fr}
+  }
+  @media print{
+    .no-print, #toast, audio, .lesson-toggle, .lesson-check, .player, .settings, .howto-print-hide{display:none!important}
+    body{background:#fff}
+    .layout{grid-template-columns:1fr}
+    .card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="logo">Б</div>
+  <div>
+    <h1>Буквица: <span class="thin">Слух-Орфо</span></h1>
+    <p>Аудиотренажёр · диктант на слух · слухоречевой канал · безударные позиции</p>
+  </div>
+  <div class="badges">
+    <span class="badge hot">5–9 классы</span>
+    <span class="badge">🎙 живой голос учителя</span>
+    <span class="badge">🎧 слушай</span>
+    <span class="badge">✍️ пиши</span>
+    <span class="badge">🔍 проверяй</span>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="main-col">
+
+    <!-- АУДИОДИКТАНТЫ С ЖИВЫМ ГОЛОСОМ -->
+    <section class="card" id="lessonsCard">
+      <div class="lessons-head">
+        <div class="grow">
+          <h2>🎙 Аудиодиктанты — строгий голос учителя</h2>
+          <p class="sub" style="margin-bottom:0">Это настоящие mp3-записи, а не голос браузера. Порядок работы: нажмите «плей» в плеере → слушайте слово или предложение → поставьте на паузу → запишите его в поле по порядку → в конце нажмите «Проверить диктант». Каждое слово диктор произносит дважды с паузой для записи. В диктанте предложений каждое предложение читается дважды целиком. Каждое слово проверяется по словарю, под ним — объяснение.</p>
+        </div>
+        <div class="live-pill" id="lessonsDone">Выполнено диктантов: 0 из 10</div>
+      </div>
+      <div id="lessonsGrid"></div>
+    </section>
+
+    <!-- НАСТРОЙКИ ТРЕНАЖЁРА -->
+    <section class="card settings no-print" id="settingsCard">
+      <h2>Тренажёр «Вставь букву» и «Пиши слово»</h2>
+      <p class="sub">Дополнительный режим для отработки отдельных позиций: слова звучат в случайном порядке голосом вашего браузера (лучше всего — голоса Natural в Edge). Для живого дикторского голоса используйте аудиодиктанты выше.</p>
+
+      <div class="step-label">1 · Класс</div>
+      <div class="chips" id="gradeChips">
+        <button class="chip active" data-grade="all">Все уровни</button>
+        <button class="chip" data-grade="5">5 класс</button>
+        <button class="chip" data-grade="6">6 класс</button>
+        <button class="chip" data-grade="7">7 класс</button>
+        <button class="chip" data-grade="8">8 класс</button>
+        <button class="chip" data-grade="9">9 класс</button>
+      </div>
+
+      <div class="step-label">2 · Тема (безударные позиции)</div>
+      <div class="chips" id="topicChips">
+        <button class="chip active" data-topic="all">Все темы</button>
+        <button class="chip" data-topic="root">Безударная гласная в корне</button>
+        <button class="chip" data-topic="alt">Чередующиеся гласные</button>
+        <button class="chip" data-topic="silent">Непроизносимые согласные</button>
+        <button class="chip" data-topic="verb">Окончания глаголов</button>
+        <button class="chip" data-topic="nounEnd">Окончания существительных</button>
+        <button class="chip" data-topic="adjEnd">Окончания прилагательных</button>
+        <button class="chip" data-topic="prefix">Пре- / при-</button>
+        <button class="chip" data-topic="afterPrefix">Ы после приставок</button>
+        <button class="chip" data-topic="sibilant">После шипящих и Ц</button>
+        <button class="chip" data-topic="dict">Словарные слова</button>
+      </div>
+
+      <div class="step-label">3 · Режим тренировки</div>
+      <div class="modes" id="modeCards">
+        <button class="mode-card active" data-mode="choice">
+          <span class="ic">🎧</span><b>Слушай и вставь букву</b>
+          <span>Слышишь слово с пропущенной позицией — выбирай букву из карточек.</span>
+        </button>
+        <button class="mode-card" data-mode="dictation">
+          <span class="ic">✍️</span><b>Пиши слово целиком</b>
+          <span>Настоящий аудиодиктант: слушаешь слово и записываешь его полностью.</span>
+        </button>
+        <button class="mode-card" data-mode="sentences">
+          <span class="ic">📖</span><b>Диктант предложений</b>
+          <span>Слушай предложение целиком и записывай его.</span>
+        </button>
+      </div>
+
+      <div class="settings-row">
+        <div class="group">
+          <div class="step-label" style="margin-top:0">Количество заданий</div>
+          <div class="seg" id="countSeg">
+            <button data-count="5">5</button>
+            <button data-count="10" class="active">10</button>
+            <button data-count="15">15</button>
+            <button data-count="20">20</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="step-label" style="margin-top:0">Скорость голоса: <span class="range-val" id="speedVal">Спокойно</span></div>
+          <input type="range" id="speedRange" min="0.6" max="1.25" step="0.05" value="0.9">
+        </div>
+        <div class="group" style="flex:0 1 auto">
+          <label class="switch-row"><input type="checkbox" id="repeatTwice"> Проговаривать дважды</label>
+          <p class="sub" style="margin:8px 0 0">Доступно заданий: <b id="poolCount" style="color:var(--coral2)">—</b></p>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:20px;background:#fffdf6;border:2px dashed var(--line);border-radius:14px;padding:14px 18px">
+        <div id="selectionSummary" style="font-weight:700;font-size:15px;color:#4a2f14">Выбери класс, тему и режим — и нажимай «Начать».</div>
+        <button class="btn-primary" id="startBtnTop" type="button">▶ Начать тренировку</button>
+      </div>
+    </section>
+
+    <!-- ТРЕНАЖЁР -->
+    <section class="card trainer" id="trainerCard">
+      <div class="trainer-head">
+        <div class="grow">
+          <div id="sessionMeta">Готов к тренировке?</div>
+          <div id="sessionSub">Нажми «Начать» — наушники будут кстати 🎧</div>
+          <div class="progress"><div id="progressBar"></div></div>
+        </div>
+        <div class="score-pill">★ <span id="scoreTop">0 / 0</span></div>
+      </div>
+
+      <div id="startPanel" class="start-panel">
+        <span class="big-ear">🎧</span>
+        <h2 style="margin:0">Слушай — пиши — проверяй</h2>
+        <p id="startDesc">Смешанная тренировка по безударным позициям: сначала звучит слово, затем ты записываешь его и объясняешь выбор буквы.</p>
+        <button class="btn-primary" id="startBtn">▶ Начать тренировку</button>
+        <p style="font-size:13px; margin-top:14px">Здесь голос берётся из вашего браузера: программа сама выберет самый естественный русский голос (обычно Natural в Edge). Если звук всё равно роботизированный — используйте аудиодиктанты с живым голосом вверху страницы.</p>
+      </div>
+
+      <div id="playPanel" hidden>
+        <div class="player no-print">
+          <button class="btn-play" id="playBtn" title="Прослушать ещё раз">🔊</button>
+          <div class="player-controls">
+            <button class="ctl-btn" id="repeatBtn">↻ Повторить</button>
+            <button class="ctl-btn" id="slowBtn">🐢 Медленно</button>
+            <button class="ctl-btn" id="syllableBtn">🔤 По слогам</button>
+            <button class="ctl-btn" id="micBtn">🎙️ Произнести вслух</button>
+            <button class="ctl-btn" id="stopBtn">⏹ Стоп</button>
+            <select class="voice-select" id="voiceSelect" title="Голос диктора"><option value="">Голос по умолчанию</option></select>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-q" id="promptQ">Послушай слово и вставь пропущенную букву</div>
+          <div id="promptDisplay"></div>
+        </div>
+
+        <div id="answerArea"></div>
+        <div id="feedbackArea"></div>
+      </div>
+
+      <div id="resultPanel" class="result-panel" hidden>
+        <div class="stars" id="resultStars">★★★</div>
+        <h2 id="resultTitle" style="margin:8px 0 4px">Отличный результат!</h2>
+        <p class="sub" id="resultText" style="margin-bottom:0"></p>
+        <div class="result-stats" id="resultStats"></div>
+        <div id="resultMistakes"></div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px" class="no-print">
+          <button class="btn-ghost" id="retryMistakesBtn" hidden>↻ Повторить ошибки</button>
+          <button class="btn-primary" id="againBtn">Ещё раунд</button>
+          <button class="btn-ghost" id="printBtn">🖨 Распечатать ошибки</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="side-col no-print">
+    <section class="card howto">
+      <h3>Как работать с аудиодиктантом</h3>
+      <ol>
+        <li><b>Слушай</b> запись до конца слова или предложения.</li>
+        <li><b>Ставь на паузу</b> и записывай услышанное в поле по номеру.</li>
+        <li><b>Не подглядывай</b> в ответы раньше проверки — иначе тренировка теряет смысл.</li>
+        <li><b>Проверь</b> и прочитай объяснение под каждым словом: какая позиция была безударной и как её проверить.</li>
+        <li>Ошибки из тренажёра ниже попадут в список повторов.</li>
+      </ol>
+    </section>
+
+    <section class="card rule-card" id="ruleCard">
+      <h3 id="ruleTitle">Безударные позиции</h3>
+      <p id="ruleText"></p>
+      <div class="tip" id="ruleTip"></div>
+    </section>
+
+    <section class="card">
+      <h3>Твой прогресс в тренажёре</h3>
+      <div class="stats-grid">
+        <div class="mini-stat"><b id="statScore">0</b><span>верных ответов</span></div>
+        <div class="mini-stat"><b id="statAccuracy">—</b><span>точность</span></div>
+        <div class="mini-stat"><b class="flame" id="statStreak">0 🔥</b><span>серия подряд</span></div>
+        <div class="mini-stat"><b id="statBest">0</b><span>лучшая серия</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>⚠️ Слова для повторения</h3>
+      <div class="mini-mistakes" id="miniMistakes">Пока ошибок нет. Так держать!</div>
+    </section>
+  </aside>
+</main>
+
+<footer class="no-print">
+  «Буквица: Слух-Орфо» — аудиотренажёр по орфографии для слухоречевого канала: безударные гласные в корне и окончаниях, чередующиеся гласные, непроизносимые согласные, пре-/при-, ы после приставок и слова после шипящих и Ц. Темы соответствуют 5–9 классам. Аудиодиктанты озвучены строгим дикторским голосом.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ================= ДАННЫЕ =================
+   p — шаблон слова с "_" на месте безударной позиции (буква заменена пропуском)
+   a — правильная буква, o — варианты, c — объяснение/проверка (заглавная буква = ударная)
+   g — классы, t — тема. Для непроизносимых согласных шаблон строится заменой именно
+   той буквы, которая не произносится, — проверено по словарю каждое слово. */
+const W=[
+ /* --- Безударная гласная в корне (проверяемая ударением) --- */
+ {p:"в_да",a:"о",o:["а","о"],c:"вОды — гласная О оказалась под ударением.",g:[5,6,7],t:"root"},
+ {p:"г_ра",a:"о",o:["а","о"],c:"гОры — О под ударением.",g:[5,6],t:"root"},
+ {p:"тр_ва",a:"а",o:["а","о"],c:"трАвы — А под ударением.",g:[5,6],t:"root"},
+ {p:"стр_на",a:"а",o:["а","о"],c:"стрАны — первая А под ударением.",g:[5,6],t:"root"},
+ {p:"ст_на",a:"е",o:["е","и"],c:"стЕны — Е под ударением.",g:[5,6],t:"root"},
+ {p:"в_сна",a:"е",o:["е","и"],c:"вЁсны — Е слышится как Ё под ударением.",g:[5,6],t:"root"},
+ {p:"з_мля",a:"е",o:["е","и"],c:"зЕмли — Е под ударением.",g:[5],t:"root"},
+ {p:"зв_зда",a:"е",o:["е","и"],c:"звЁзды — Е под ударением (Ё).",g:[5,6],t:"root"},
+ {p:"сл_за",a:"е",o:["е","и"],c:"слЁзы — Е под ударением.",g:[5,6],t:"root"},
+ {p:"р_ка",a:"е",o:["е","и"],c:"рЕки — Е под ударением.",g:[5],t:"root"},
+ {p:"б_да",a:"е",o:["е","и"],c:"бЕды — Е под ударением.",g:[5],t:"root"},
+ {p:"с_стра",a:"е",o:["е","и"],c:"сЁстры — Е под ударением.",g:[5],t:"root"},
+ {p:"_кно",a:"о",o:["о","а"],c:"О́кна — О под ударением.",g:[5,6],t:"root"},
+ {p:"п_сьмо",a:"и",o:["и","е"],c:"пИсьма — И под ударением.",g:[5,6],t:"root"},
+ {p:"ч_сло",a:"и",o:["и","е"],c:"чИсла — И под ударением.",g:[5,6],t:"root"},
+ {p:"п_тно",a:"я",o:["я","а"],c:"пЯтна — Я под ударением.",g:[5,6],t:"root"},
+ {p:"р_бро",a:"е",o:["е","и"],c:"рЁбра — Е под ударением.",g:[6],t:"root"},
+ {p:"стр_ла",a:"е",o:["е","и"],c:"стрЕлы — Е под ударением.",g:[5,6],t:"root"},
+ {p:"пол_са",a:"о",o:["о","а"],c:"пОлосы — первая О под ударением.",g:[5,6],t:"root"},
+ {p:"стор_на",a:"о",o:["о","а"],c:"стОроны — первая О под ударением.",g:[5,6],t:"root"},
+ {p:"бор_да",a:"о",o:["о","а"],c:"бОроды — первая О под ударением.",g:[5,6],t:"root"},
+ {p:"л_сок",a:"е",o:["е","и"],c:"лЕс — Е под ударением.",g:[5,6],t:"root"},
+ {p:"вет_р",a:"е",o:["е","и"],c:"ветрЫ — вторая Е под ударением.",g:[5,6],t:"root"},
+ {p:"з_лёный",a:"е",o:["е","и"],c:"зЕлень — Е под ударением.",g:[6,7],t:"root"},
+ {p:"з_ма",a:"и",o:["и","е"],c:"зИмы — И под ударением.",g:[5],t:"root"},
+ {p:"сн_га",a:"е",o:["е","и"],c:"снЕг — Е под ударением.",g:[5],t:"root"},
+ {p:"д_ма",a:"о",o:["о","а"],c:"дОм — О под ударением.",g:[5],t:"root"},
+ {p:"сл_ва",a:"о",o:["о","а"],c:"слОво — О под ударением.",g:[5,6],t:"root"},
+ {p:"м_сты",a:"о",o:["о","а"],c:"мОст — О под ударением.",g:[5],t:"root"},
+ /* --- Чередующиеся гласные в корне --- */
+ {p:"кас_ться",a:"а",o:["а","о"],c:"Перед суффиксом -а- в корне кас- пишется А (касаюсь).",g:[6,7],t:"alt"},
+ {p:"к_снуться",a:"о",o:["о","а"],c:"Нет суффикса -а- после корня — пишется О: коснуться.",g:[6,7],t:"alt"},
+ {p:"предлаг_ть",a:"а",o:["а","о"],c:"Перед -а- пишется А в корне лаг-.",g:[6,7,8],t:"alt"},
+ {p:"предл_жить",a:"о",o:["о","а"],c:"Нет -а- — пишется О в корне лож-: предложить.",g:[6,7,8],t:"alt"},
+ {p:"пол_гать",a:"а",o:["а","о"],c:"Перед -а- пишется А: полагать.",g:[6,7],t:"alt"},
+ {p:"пол_жить",a:"о",o:["о","а"],c:"Нет -а- — пишется О: положить.",g:[6,7],t:"alt"},
+ {p:"загор_ть",a:"а",o:["а","о"],c:"Перед -а- пишется А в корне гар-.",g:[6,7],t:"alt"},
+ {p:"г_реть",a:"о",o:["о","а"],c:"Под ударением в корне гор- пишется О: горЕть.",g:[6,7],t:"alt"},
+ {p:"р_сти",a:"а",o:["а","о"],c:"Перед СТ пишется А: расти.",g:[6,7],t:"alt"},
+ {p:"выр_с",a:"о",o:["о","а"],c:"Перед С пишется О: вырос.",g:[6,7],t:"alt"},
+ {p:"выр_щивать",a:"а",o:["а","о"],c:"Перед Щ пишется А: выращивать.",g:[6,7],t:"alt"},
+ {p:"ск_кать",a:"а",o:["а","о"],c:"Перед К пишется А: скакать.",g:[6,7],t:"alt"},
+ {p:"вск_чить",a:"о",o:["о","а"],c:"Перед Ч пишется О: вскочить.",g:[6,7],t:"alt"},
+ {p:"пл_вать",a:"а",o:["а","о"],c:"В корне плав- пишется А: плавать.",g:[7,8],t:"alt"},
+ {p:"п_плавок",a:"о",o:["о","а"],c:"Исключение: в слове «поплавок» в корне плов- пишется О.",g:[7,8],t:"alt"},
+ {p:"з_ря",a:"а",o:["а","о"],c:"Без ударения в корне зар-/зор- пишется А: зарЯ.",g:[6,7],t:"alt"},
+ {p:"з_рька",a:"о",o:["о","а"],c:"Под ударением пишется О: ЗОрька.",g:[6,7],t:"alt"},
+ {p:"подж_г",a:"ё",o:["ё","е"],c:"Под ударением пишется Ё (О): поджЁг.",g:[7,8],t:"alt"},
+ /* --- Непроизносимые согласные (шаблон = слово с заменённой непроизносимой буквой) --- */
+ {p:"солнце".replace("л","_"),a:"л",o:["л","т","р"],c:"Проверка: сОлнечный — Л слышится в проверочном слове.",g:[5,6],t:"silent"},
+ {p:"сердце".replace("д","_"),a:"д",o:["д","т","н"],c:"Проверка: сЕрдечный — Д слышится.",g:[5,6],t:"silent"},
+ {p:"лестница".replace("т","_"),a:"т",o:["т","д","н"],c:"Согласная Т не произносится, но пишется. Запомни слово целиком.",g:[5,6,7],t:"silent"},
+ {p:"праздник".replace("д","_"),a:"д",o:["д","т","ц"],c:"Согласная Д не произносится, но пишется: прАздник.",g:[5,6],t:"silent"},
+ {p:"чувство".replace("в","_"),a:"в",o:["в","д","т"],c:"Проверка: чувствова́ть — первый В слышится.",g:[6,7],t:"silent"},
+ {p:"местный".replace("т","_"),a:"т",o:["т","д","н"],c:"Проверка: мЕсто — Т слышится.",g:[5,6],t:"silent"},
+ {p:"областной".replace("т","_"),a:"т",o:["т","д","н"],c:"Проверка: облАсть — Т слышится.",g:[6,7],t:"silent"},
+ {p:"поздно".replace("д","_"),a:"д",o:["д","т","з"],c:"Проверка: по́здний — Д слышится.",g:[5,6],t:"silent"},
+ {p:"звёздный".replace("д","_"),a:"д",o:["д","т","н"],c:"Проверка: звездА — Д слышится.",g:[5,6,7],t:"silent"},
+ {p:"гигантский".replace("т","_"),a:"т",o:["т","д","н"],c:"Согласная Т не произносится, но пишется: гигАнтский.",g:[7],t:"silent"},
+ {p:"частный".replace("т","_"),a:"т",o:["т","д","н"],c:"Согласная Т не произносится, но пишется: чАстный.",g:[6,7],t:"silent"},
+ {p:"властный".replace("т","_"),a:"т",o:["т","д","н"],c:"Согласная Т не произносится, но пишется: влАстный.",g:[6,7],t:"silent"},
+ {p:"яростный".replace("т","_"),a:"т",o:["т","д","н"],c:"Проверка: ярость — Т слышится в конце слова.",g:[7],t:"silent"},
+ {p:"здравствуй".replace("в","_"),a:"в",o:["в","д","т"],c:"Согласная В не произносится, но пишется: здрАвствуй.",g:[6,7],t:"silent"},
+ {p:"сердечный".replace("д","_"),a:"д",o:["д","т","н"],c:"Проверка: сЕрдце — Д слышится.",g:[6,7],t:"silent"},
+ {p:"поздний".replace("д","_"),a:"д",o:["д","т","з"],c:"Проверка: по́здно — Д слышится в корне.",g:[5,6],t:"silent"},
+ {p:"безмолвный".replace("в","_"),a:"в",o:["в","д","т"],c:"Согласная В в корне не произносится, но пишется: безмолвный.",g:[7,8],t:"silent"},
+ {p:"ненастный".replace("т","_"),a:"т",o:["т","д","н"],c:"Согласная Т не произносится, но пишется: ненАстный.",g:[7],t:"silent"},
+ /* --- Безударные личные окончания глаголов --- */
+ {p:"пиш_т",a:"е",o:["е","и"],c:"Писа́ть (на -ать) → I спряжение → окончание -ет.",g:[6,7],t:"verb"},
+ {p:"чита_т",a:"е",o:["е","и"],c:"Чита́ть (на -ать) → I спряжение → -ет.",g:[6,7],t:"verb"},
+ {p:"говор_т",a:"и",o:["и","е"],c:"Говори́ть (на -ить) → II спряжение → -ит.",g:[6,7],t:"verb"},
+ {p:"держ_т",a:"и",o:["и","е"],c:"Держа́ть — глагол-исключение → II спряжение → -ит.",g:[6,7],t:"verb"},
+ {p:"стро_т",a:"и",o:["и","е"],c:"Стро́ить (на -ить) → II спряжение → -ит.",g:[6,7],t:"verb"},
+ {p:"люб_т",a:"и",o:["и","е"],c:"Люби́ть (на -ить) → II спряжение → -ит.",g:[6,7],t:"verb"},
+ {p:"ход_т",a:"и",o:["и","е"],c:"Ходи́ть — глагол-исключение → II спряжение → -ит.",g:[6,7],t:"verb"},
+ {p:"нос_т",a:"и",o:["и","е"],c:"Носи́ть (на -ить) → II спряжение → -ит.",g:[6,7,8],t:"verb"},
+ {p:"слыш_т",a:"и",o:["и","е"],c:"Слы́шать — глагол-исключение → II спряжение → -ит.",g:[6,7],t:"verb"},
+ {p:"дыш_т",a:"и",o:["и","е"],c:"Ды́шать — глагол-исключение → II спряжение → -ит.",g:[6,7],t:"verb"},
+ {p:"пиш_шь",a:"е",o:["е","и"],c:"Писа́ть → I спряжение → во 2-м лице -ешь.",g:[6,7],t:"verb"},
+ {p:"говор_шь",a:"и",o:["и","е"],c:"Говори́ть → II спряжение → во 2-м лице -ишь.",g:[6,7],t:"verb"},
+ {p:"держ_шь",a:"и",o:["и","е"],c:"Держа́ть — исключение → II спряжение → -ишь.",g:[6,7],t:"verb"},
+ {p:"чит_ешь",a:"а",o:["а","е"],c:"Чита́ть → I спряжение → во 2-м лице -аешь.",g:[6,7],t:"verb"},
+ {p:"люб_шь",a:"и",o:["и","е"],c:"Люби́ть → II спряжение → -ишь.",g:[6,7,8],t:"verb"},
+ {p:"реш_ешь",a:"а",o:["а","е"],c:"Реша́ть → I спряжение → -аешь.",g:[7,8],t:"verb"},
+ /* --- Безударные окончания существительных --- */
+ {p:"о книг_",a:"е",o:["е","и"],c:"Книга, I склонение, предложный падеж → окончание -е.",g:[5,6,7],t:"nounEnd"},
+ {p:"к рек_",a:"е",o:["е","и"],c:"Река, I склонение, дательный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"о земл_",a:"е",o:["е","и"],c:"Земля, I склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"в деревн_",a:"е",o:["е","и"],c:"Деревня, I склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"на площад_",a:"и",o:["и","е"],c:"Площадь, III склонение, предложный падеж → -и.",g:[5,6,7],t:"nounEnd"},
+ {p:"о тетрад_",a:"и",o:["и","е"],c:"Тетрадь, III склонение → в предложном падеже -и.",g:[5,6],t:"nounEnd"},
+ {p:"о ноч_",a:"и",o:["и","е"],c:"Ночь, III склонение → в предложном падеже -и.",g:[5,6],t:"nounEnd"},
+ {p:"к мам_",a:"е",o:["е","и","у"],c:"Мама, I склонение, дательный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"о пап_",a:"е",o:["е","и"],c:"Папа, II склонение (м. р. на -а), предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"о дом_",a:"е",o:["е","и"],c:"Дом, II склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"в город_",a:"е",o:["е","и"],c:"Город, II склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"на стол_",a:"е",o:["е","и"],c:"Стол, II склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"к брат_",a:"у",o:["у","е"],c:"Брат, II склонение, дательный падеж → -у.",g:[5,6],t:"nounEnd"},
+ {p:"к мор_",a:"ю",o:["ю","е"],c:"Море, II склонение (ср. р.), дательный падеж → -ю.",g:[5,6],t:"nounEnd"},
+ {p:"о мор_",a:"е",o:["е","и"],c:"Море, II склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"на окн_",a:"е",o:["е","и"],c:"Окно, II склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"о газет_",a:"е",o:["е","и"],c:"Газета, I склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"к сестр_",a:"е",o:["е","и"],c:"Сестра, I склонение, дательный падеж → -е.",g:[5,6],t:"nounEnd"},
+ {p:"в библиотек_",a:"е",o:["е","и"],c:"Библиотека, I склонение, предложный падеж → -е.",g:[5,6],t:"nounEnd"},
+ /* --- Безударные окончания прилагательных --- */
+ {p:"красив_го",a:"о",o:["о","е","а"],c:"Родительный падеж: окончание -ого (произносится [ава], пишется О).",g:[6,7],t:"adjEnd"},
+ {p:"син_го",a:"е",o:["е","о"],c:"Родительный падеж после мягкого звука → -его.",g:[6,7],t:"adjEnd"},
+ {p:"красив_му",a:"о",o:["о","е"],c:"Дательный падеж → окончание -ому.",g:[6,7],t:"adjEnd"},
+ {p:"син_му",a:"е",o:["е","о"],c:"Дательный падеж после мягкого звука → -ему.",g:[6,7],t:"adjEnd"},
+ {p:"больш_му",a:"о",o:["о","е"],c:"Дательный падеж → -ому: большому.",g:[6,7],t:"adjEnd"},
+ {p:"хорош_го",a:"е",o:["е","о"],c:"Родительный падеж после шипящего без ударения → -его: хорошего (произносится [харашова]).",g:[6,7],t:"adjEnd"},
+ {p:"летн_го",a:"е",o:["е","о"],c:"Родительный падеж → -его: летнего.",g:[6,7],t:"adjEnd"},
+ {p:"больш_го",a:"о",o:["о","е"],c:"Родительный падеж → -ого: большого.",g:[6,7],t:"adjEnd"},
+ {p:"красиву_",a:"ю",o:["ю","у"],c:"Винительный падеж ж. р. → окончание -ую: красивую.",g:[6,7],t:"adjEnd"},
+ {p:"нову_",a:"ю",o:["ю","у"],c:"Винительный падеж ж. р. → -ую: новую.",g:[6,7],t:"adjEnd"},
+ {p:"син_ю",a:"ю",o:["ю","у"],c:"Винительный падеж ж. р. после мягкого звука → -юю: синюю.",g:[6,7],t:"adjEnd"},
+ {p:"зимнюю".replace("ю","_"),a:"ю",o:["ю","у"],c:"Винительный падеж → -юю: зимнюю.",g:[6,7],t:"adjEnd"},
+ /* --- Приставки пре- / при- --- */
+ {p:"пр_морский",a:"и",o:["и","е"],c:"При- = близко к морю, присоединение.",g:[6,7],t:"prefix"},
+ {p:"пр_дорожный",a:"и",o:["и","е"],c:"При- = рядом с дорогой.",g:[6,7],t:"prefix"},
+ {p:"пр_школьный",a:"и",o:["и","е"],c:"При- = близко к школе.",g:[6,7],t:"prefix"},
+ {p:"пр_брежный",a:"и",o:["и","е"],c:"При- = близость к берегу.",g:[6,7],t:"prefix"},
+ {p:"пр_ближаться",a:"и",o:["и","е"],c:"При- = приближение, сближение.",g:[6,7,8],t:"prefix"},
+ {p:"пр_летать",a:"и",o:["и","е"],c:"При- = присоединение действия прибытия.",g:[6,7],t:"prefix"},
+ {p:"пр_озёрный",a:"и",o:["и","е"],c:"При- = близко к озеру.",g:[6,7],t:"prefix"},
+ {p:"пр_красный",a:"е",o:["е","и"],c:"Пре- = очень (красивый).",g:[6,7],t:"prefix"},
+ {p:"пр_вратить",a:"е",o:["е","и"],c:"Пре- = пере-: превратить.",g:[6,7,8],t:"prefix"},
+ {p:"пр_увеличить",a:"е",o:["е","и"],c:"Пре- = пере-: преувеличить.",g:[7,8],t:"prefix"},
+ {p:"пр_умножить",a:"и",o:["и","е"],c:"При- = увеличение, присоединение: приумножить.",g:[7,8],t:"prefix"},
+ {p:"пр_длинный",a:"е",o:["е","и"],c:"Пре- = очень длинный.",g:[7,8],t:"prefix"},
+ {p:"пр_граждать",a:"е",o:["е","и"],c:"Пре- = перегородить путь: преграждать.",g:[7,8],t:"prefix"},
+ /* --- И/Ы после приставок на согласный --- */
+ {p:"без_дейный",a:"ы",o:["ы","и"],c:"Без + идейный: после приставки на согласный И меняется на Ы.",g:[5,6,7],t:"afterPrefix"},
+ {p:"роз_ск",a:"ы",o:["ы","и"],c:"Раз- + иск: после приставки на согласный И → Ы.",g:[5,6,7],t:"afterPrefix"},
+ {p:"пред_стория",a:"ы",o:["ы","и"],c:"Пред- + история: И после согласной приставки → Ы.",g:[5,6,7],t:"afterPrefix"},
+ {p:"с_грать",a:"ы",o:["ы","и"],c:"С- + играть: после приставки на согласный И → Ы.",g:[5,6],t:"afterPrefix"},
+ {p:"без_нициативный",a:"ы",o:["ы","и"],c:"Без- + инициативный: И → Ы после приставки.",g:[7],t:"afterPrefix"},
+ {p:"раз_грать",a:"ы",o:["ы","и"],c:"Раз- + играть: И → Ы.",g:[6,7],t:"afterPrefix"},
+ {p:"об_грать",a:"ы",o:["ы","и"],c:"Об- + играть: И → Ы.",g:[6,7],t:"afterPrefix"},
+ {p:"с_знова",a:"ы",o:["ы","и"],c:"С- + изнова: И → Ы после приставки на согласный.",g:[6,7],t:"afterPrefix"},
+ /* --- После шипящих и Ц --- */
+ {p:"ж_лтый",a:"ё",o:["ё","е"],c:"Под ударением после шипящего пишется Ё, если слышится [о].",g:[5,6],t:"sibilant"},
+ {p:"ч_рный",a:"ё",o:["ё","е"],c:"Под ударением после Ч пишется Ё.",g:[5,6],t:"sibilant"},
+ {p:"ш_лк",a:"ё",o:["ё","е"],c:"Под ударением после Ш пишется Ё: шёлк.",g:[5,6],t:"sibilant"},
+ {p:"тяж_лый",a:"ё",o:["ё","е"],c:"Под ударением после Ж пишется Ё: тяжёлый.",g:[5,6],t:"sibilant"},
+ {p:"щ_лкать",a:"ё",o:["ё","е"],c:"Под ударением после Щ пишется Ё.",g:[5,6],t:"sibilant"},
+ {p:"пч_лка",a:"ё",o:["ё","е"],c:"Под ударением после Ч пишется Ё: пчёлка.",g:[5,6],t:"sibilant"},
+ {p:"ш_рох",a:"о",o:["о","ё"],c:"Под ударением после Ш слышится О, а не Ё: шОрох.",g:[5,6],t:"sibilant"},
+ {p:"ж_лудь",a:"е",o:["е","ё"],c:"Под ударением после Ж слышится Е: жЕлудь.",g:[6,7],t:"sibilant"},
+ {p:"ц_ган",a:"ы",o:["ы","и"],c:"В русских корнях после Ц пишется Ы.",g:[5,6],t:"sibilant"},
+ {p:"ц_плёнок",a:"ы",o:["ы","и"],c:"В русских корнях после Ц пишется Ы.",g:[5,6],t:"sibilant"},
+ {p:"на ц_почках",a:"ы",o:["ы","и"],c:"После Ц в русском корне пишется Ы.",g:[5,6],t:"sibilant"},
+ {p:"ц_ркуль",a:"и",o:["и","ы"],c:"Исключение: циркуль — иностранное слово, после Ц пишется И.",g:[6,7],t:"sibilant"},
+ {p:"ц_линдр",a:"и",o:["и","ы"],c:"Исключение: цилиндр — иностранное слово, после Ц пишется И.",g:[6,7],t:"sibilant"},
+ {p:"ц_тадель",a:"и",o:["и","ы"],c:"Исключение: цитадель — иностранное слово.",g:[7,8],t:"sibilant"},
+ /* --- Словарные слова (непроверяемые) --- */
+ {p:"м_локо",a:"о",o:["о","а"],c:"Словарное слово — запоминаем написание целиком.",g:[5,6,7,8,9],t:"dict"},
+ {p:"с_бака",a:"о",o:["о","а"],c:"Словарное слово: собака.",g:[5,6,8,9],t:"dict"},
+ {p:"х_рошо",a:"о",o:["о","а"],c:"Словарное слово: хорошо.",g:[5,6,9],t:"dict"},
+ {p:"в_робей",a:"о",o:["о","а"],c:"Словарное слово: воробей.",g:[5,6,8,9],t:"dict"},
+ {p:"к_рандаш",a:"а",o:["а","о"],c:"Словарное слово: карандаш.",g:[5,6,9],t:"dict"},
+ {p:"б_блиотека",a:"и",o:["и","е"],c:"Словарное слово: библиотека.",g:[5,6,7,9],t:"dict"},
+ {p:"в_лосипед",a:"е",o:["е","и"],c:"Словарное слово: велосипед.",g:[5,6,9],t:"dict"},
+ {p:"_тличный",a:"о",o:["о","а"],c:"Словарное слово: отличный.",g:[5,6,7,9],t:"dict"},
+ {p:"_пытный",a:"о",o:["о","а"],c:"Словарное слово: опытный.",g:[5,6,9],t:"dict"},
+ {p:"к_ньки",a:"о",o:["о","а"],c:"Словарное слово: коньки.",g:[5,6],t:"dict"},
+ {p:"т_поль",a:"о",o:["о","а"],c:"Словарное слово: тополь.",g:[5,6,9],t:"dict"},
+ {p:"_вощи",a:"о",o:["о","а"],c:"Словарное слово: овощи.",g:[5,6,9],t:"dict"},
+ {p:"г_рчица",a:"о",o:["о","а"],c:"Словарное слово: горчица.",g:[6,7,9],t:"dict"},
+ {p:"к_ртофель",a:"а",o:["а","о"],c:"Словарное слово: картофель.",g:[5,6,9],t:"dict"},
+ {p:"м_шина",a:"а",o:["а","о"],c:"Словарное слово: машина.",g:[5,6,9],t:"dict"},
+ {p:"с_лдат",a:"о",o:["о","а"],c:"Словарное слово: солдат.",g:[5,6,9],t:"dict"},
+ {p:"_бразец",a:"о",o:["о","а"],c:"Словарное слово: образец.",g:[6,7,9],t:"dict"},
+ {p:"п_суда",a:"о",o:["о","а"],c:"Словарное слово: посуда.",g:[5,6],t:"dict"},
+ {p:"р_бота",a:"а",o:["а","о"],c:"Проверка: рабОчий — А под ударением.",g:[5,6,7],t:"dict"},
+];
+
+/* Предложения для диктанта */
+const S=[
+ {s:"Солнце ярко освещает поля, и на небе нет ни облачка.",g:[5,6],f:"Следи за словами солнце (проверка: солнечный), освещает и облачка."},
+ {s:"Мы весело смеялись и бегали по школьной площади.",g:[5,6],f:"Площади — III склонение, предложный падеж: окончание -и."},
+ {s:"Утром дети пошли в лес за ягодами и грибами.",g:[5],f:"Проверяемые гласные: ягоды (ягОда), грибы (грИб)."},
+ {s:"Вода в реке была холодной и прозрачной.",g:[5,6],f:"Вода — проверка вОды; реке — I склонение, дательный падеж, -е."},
+ {s:"Девочка внимательно читала интересную книгу о далёких странах.",g:[5,6],f:"Странах — корень стран-: стрАны. Книгу — гласная У в окончании."},
+ {s:"На берегу широкой реки мы увидели следы животных.",g:[6],f:"Берегу — проверка берег; увидели — безударная У в приставке уви-."},
+ {s:"Вчера вечером выпал первый снег, и земля сразу побелела.",g:[6],f:"Земля — проверка зЕмли; побелела — приставка по- и корень бел-."},
+ {s:"В библиотеке мы взяли книги о звёздах и планетах.",g:[5,6],f:"Звёздах — в корне О под ударением (Ё); библиотеке — словарное слово."},
+ {s:"Праздничный вечер закончился поздно, но все остались довольны.",g:[6,7],f:"В словах праздничный и поздно Д не произносится, но пишется."},
+ {s:"Лестница вела на второй этаж старого дома.",g:[6,7],f:"Лестница — Т не произносится, но пишется."},
+ {s:"Правильное решение помогло нам завершить проект вовремя.",g:[7],f:"Обрати внимание: решение — приставка ре-, проект — словарное слово."},
+ {s:"Когда солнце зашло за лес, над рекой поднялся густой туман.",g:[8],f:"Солнце — проверка солнечный; рекой — окончание -ой в творительном падеже."},
+ {s:"Несмотря на усталость, мы продолжили путь к вершине горы.",g:[8],f:"Несмотря пишется слитно в значении предлога; горы — проверка гОры."},
+ {s:"Чтобы успешно сдать экзамен, нужно систематически повторять материал.",g:[9],f:"Экзамен и систематически — словарные слова."},
+ {s:"Хороший результат зависит от внимательности, трудолюбия и настойчивости.",g:[9],f:"Результат, внимательности — проверь безударные гласные ударением."},
+ {s:"Если предложение написано правильно, его легко прочитать вслух.",g:[8,9],f:"Предложение — приставка пред- (исторически перед-)."},
+ {s:"Горячий ветер гнал по степи жёлтую пыль.",g:[6,7],f:"Жёлтую — после шипящего под ударением Ё; ветер — проверка ветрЫ."},
+ {s:"Строители возвели высокий дом на берегу реки.",g:[7,8],f:"Берегу — проверка берег; возвели — приставка воз-."},
+ {s:"Около леса дети собирали спелую землянику.",g:[5,6],f:"Землянику — проверка зЕмли."},
+ {s:"Зимой в лесу очень тихо и совершенно безлюдно.",g:[6,7],f:"Лесу — окончание -у (второй предложный падеж); безлюдно — приставка без-."},
+ {s:"Ученики обсуждали текст, делились впечатлениями и задавали вопросы учителю.",g:[8],f:"Обсуждали — приставка об-; впечатлениями — словарное слово."},
+ {s:"Дождь усилился, поэтому мы решили вернуться домой раньше обычного.",g:[8],f:"Поэтому пишется слитно; обычного — окончание -ого."},
+ {s:"Тот, кто внимательно слушает текст, редко пропускает безударные гласные.",g:[9],f:"Пропускает — корень пропуск-; внимательно — корень внима-."},
+ {s:"Знание правил помогает избегать ошибок в письменной речи.",g:[9],f:"Знание — словарное слово; письменной — корень пиш- (пишет)."},
+ {s:"Чем чаще мы тренируем слухоречевой канал, тем увереннее пишем диктанты.",g:[8,9],f:"Слухоречевой — сложное слово; увереннее — сравнительная степень."},
+ {s:"Вчерашняя контрольная работа показала, над чем ещё нужно поработать.",g:[8,9],f:"Контрольная — словарное слово; вчерашняя — корень вчераш-."},
+];
+
+/* ================= АУДИОДИКТАНТЫ (mp3, встроены в файл при сборке) ================= */
+const LESSON_AUDIO=["%%A01%%","%%A02%%","%%A03%%","%%A04%%","%%A05%%","%%A06%%","%%A07%%","%%A08%%","%%A09%%","%%A10%%"];
+const LESSONS=[
+ {title:"Безударные гласные в корне",cls:"5–6 классы",topic:"root",kind:"words",items:["вода","гора","трава","страна","стена","весна","земля","звезда","слеза","река","беда","сестра","окно","письмо","число","пятно","ребро","стрела","полоса","сторона","борода","лесок","ветер","зелёный","зима","снега","дома","слова","мосты"]},
+ {title:"Чередующиеся гласные в корне",cls:"6–7 классы",topic:"alt",kind:"words",items:["касаться","коснуться","предлагать","предложить","полагать","положить","загорать","гореть","расти","вырос","выращивать","скакать","вскочить","плавать","поплавок","заря","зорька","поджёг"]},
+ {title:"Непроизносимые согласные",cls:"5–7 классы",topic:"silent",kind:"words",items:["солнце","сердце","лестница","праздник","чувство","местный","областной","поздно","звёздный","гигантский","частный","властный","яростный","здравствуй","сердечный","поздний","безмолвный","ненастный"]},
+ {title:"Безударные окончания глаголов",cls:"6–7 классы",topic:"verb",kind:"words",items:["пишет","читает","говорит","держит","строит","любит","ходит","носит","слышит","дышит","пишешь","говоришь","держишь","читаешь","любишь","решаешь"]},
+ {title:"Безударные окончания существительных",cls:"5–7 классы",topic:"nounEnd",kind:"words",items:["о книге","к реке","о земле","в деревне","на площади","о тетради","о ночи","к маме","о папе","о доме","в городе","на столе","к брату","к морю","о море","на окне","о газете","к сестре","в библиотеке"]},
+ {title:"Безударные окончания прилагательных",cls:"6–7 классы",topic:"adjEnd",kind:"words",items:["красивого","синего","красивому","синему","большому","хорошего","летнего","большого","красивую","новую","синюю","зимнюю"]},
+ {title:"Приставки пре- и при-",cls:"6–8 классы",topic:"prefix",kind:"words",items:["приморский","придорожный","пришкольный","прибрежный","приближаться","прилетать","приозёрный","прекрасный","превратить","преувеличить","приумножить","предлинный","преграждать"]},
+ {title:"После приставок, шипящих и Ц",cls:"5–7 классы",topic:null,kind:"words",items:["безыдейный","розыск","предыстория","сыграть","безынициативный","разыграть","обыграть","сызнова","жёлтый","чёрный","шёлк","тяжёлый","щёлкать","пчёлка","шорох","желудь","цыган","цыплёнок","на цыпочках","циркуль","цилиндр","цитадель"]},
+ {title:"Словарные слова",cls:"5–9 классы",topic:"dict",kind:"words",items:["молоко","собака","хорошо","воробей","карандаш","библиотека","велосипед","отличный","опытный","коньки","тополь","овощи","горчица","картофель","машина","солдат","образец","посуда","работа"]},
+ {title:"Диктант предложений",cls:"5–9 классы",topic:null,kind:"sentences",items:[
+   "Солнце ярко освещает поля, и на небе нет ни облачка.",
+   "Мы весело смеялись и бегали по школьной площади.",
+   "На берегу широкой реки мы увидели следы животных.",
+   "Вчера вечером выпал первый снег, и земля сразу побелела.",
+   "Праздничный вечер закончился поздно, но все остались довольны.",
+   "Когда солнце зашло за лес, над рекой поднялся густой туман.",
+   "Несмотря на усталость, мы продолжили путь к вершине горы.",
+   "Горячий ветер гнал по степи жёлтую пыль.",
+   "Тот, кто внимательно слушает текст, редко пропускает безударные гласные.",
+   "Чем чаще мы тренируем слухоречевой канал, тем увереннее пишем диктанты."]},
+];
+
+const RULES={
+ all:{title:"Безударные позиции",text:"Безударная гласная или окончание звучит нечётко, поэтому её легко написать неверно. Главное умение — вовремя остановиться и найти способ проверки: ударением, определением склонения или спряжения, либо запомнить написание.",tip:"Алгоритм: слышу неясную позицию → ставлю гласную под ударение или смотрю правило → только потом пишу."},
+ root:{title:"Безударная гласная в корне",text:"Поставь слово так, чтобы безударная гласная оказалась под ударением: вОдА — вОды, стрЕна — стЕны. В проверочном слове гласная должна стоять в той же части слова (том же корне).",tip:"Если ударением гласную не проверяется ни в одном родственном слове — это словарное слово."},
+ alt:{title:"Чередующиеся гласные",text:"В этих корнях гласная зависит от условий: наличия суффикса -а-, следующей согласной (ст/щ, к/ч) или ударения. Ударением такие гласные обычно НЕ проверяются!",tip:"Запомни пары: кас-/кос-, лаг-/лож-, гар-/гор-, раст-/рос-, скак-/скоч-, мак-/мок-, зар-/зор-."},
+ silent:{title:"Непроизносимые согласные",text:"Некоторые согласные в корне не произносятся, но пишутся. Их проверяют родственным словом, где согласный слышится: сОлнце — сОлнечный, мЕстный — мЕсто. Если такого слова нет — запоминаем написание.",tip:"Классика: солнце, сердце, лестница, праздник, чувство, местный, поздно."},
+ verb:{title:"Безударные окончания глаголов",text:"Определи спряжение по неопределённой форме: глаголы на -ить (и исключения: слышать, дышать, держать, смотреть, гнать, терпеть...) — II спряжение (-ит, -ишь), остальные — I спряжение (-ет, -ешь).",tip:"Глаголы-исключения II спряжения: гнать, держать, смотреть, видеть, дышать, слышать, ненавидеть, терпеть, зависеть, обидеть, вертеть."},
+ nounEnd:{title:"Безударные окончания существительных",text:"Сначала определи падеж и склонение. Подсказка для предложного падежа ед. ч.: I и II склонение — окончание -е (о книге, о доме), III склонение — окончание -и (о тетради, о площади).",tip:"В дательном падеже: I склонение — -е (к реке), II склонение — -у/-ю (к брату, к морю)."},
+ adjEnd:{title:"Безударные окончания прилагательных",text:"Окончания -ого/-его произносятся [ава]/[ива], но пишутся с О/Е после твёрдого/мягкого звука. В женском роде в винительном падеже — окончания -ую/-юю.",tip:"Вопрос «какого?» помогает найти падеж, а род и число — окончание."},
+ prefix:{title:"Приставки пре- и при-",text:"При- пишется, когда значение близко к: близко/рядом (приморский), присоединение (прилетать), неполное действие (приоткрыть). Пре- пишется в значении «пере-» (превратить) или «очень» (прекрасный).",tip:"Сомневаешься — замени пре- на пере-: превратить = пере-воротить. Получилось? Пиши пре-."},
+ afterPrefix:{title:"Буквы И и Ы после приставок",text:"После приставки, оканчивающейся на согласный, буква И меняется на Ы: игра — сыграть, идея — безыдейный, история — предыстория. После приставки на гласный И сохраняется: поиграть.",tip:"Исключения: взимать, взыграть (архаичные)."},
+ sibilant:{title:"После шипящих и Ц",text:"Под ударением после шипящих (ж, ш, ч, щ) пишется Ё, если слышится [о]: жёлтый, шёлк. Но в словах шорох, желудь под ударением слышится О/Е. После Ц в русских корнях пишется Ы (цыган), в иностранных — И (циркуль, цилиндр).",tip:"Слова-исключения после Ц на И: циркуль, цилиндр, цитадель."},
+ dict:{title:"Словарные слова",text:"Это слова, в которых безударная гласная ударением не проверяется. Их пишут по словарю и запоминают целиком, повторяя зрительно и на слух.",tip:"Ошибка в словарном слове на диктанте — самая «дорогая»: перепроверяй их по табличке в учебнике."},
+};
+
+/* ================= СОСТОЯНИЕ ================= */
+const state={
+  grade:"all", topic:"all", mode:"choice", count:10, speed:0.9, repeatTwice:false,
+  queue:[], idx:0, current:null, answered:false,
+  score:0, answeredCount:0, streak:0, bestStreak:0, mistakes:[], allMistakes:[],
+  startedAt:null, speakToken:0, hintShown:false,
+};
+let selectedVoice=null;
+const lessonsDone=new Set();
+
+/* ================= УТИЛИТЫ ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fullOf(it){return it.p.replace("_",it.a);}
+function patOf(it){return it.p.split("_");}
+function normWord(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/ё/g,"е");}
+function normSent(s){return String(s||"").toLowerCase().replace(/[.,!?;:«»"“”„\-—()]/g," ").replace(/ё/g,"е").replace(/\s+/g," ").trim();}
+let toastTimer=null;
+function toast(msg,ms=3200){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),ms);}
+function correctWordHTML(item){
+  if(item.kind==="sentence") return esc(item.data.s);
+  const [l,r]=patOf(item.data);
+  return esc(l)+'<span class="correct-letter">'+esc(item.data.a)+"</span>"+esc(r);
+}
+/* справочники для уроков */
+const wByFullTopic={};
+W.forEach(it=>{const f=fullOf(it); if(!wByFullTopic[f])wByFullTopic[f]={}; wByFullTopic[f][it.t]=it;});
+function lessonItemFor(word,topic){
+  const byT=wByFullTopic[word]; if(!byT) return null;
+  if(topic&&byT[topic]) return byT[topic];
+  return Object.values(byT)[0];
+}
+const sByText={}; S.forEach(s=>{sByText[s.s]=s;});
+
+/* ================= АУДИОДИКТАНТЫ (mp3) ================= */
+function renderLessons(){
+  const grid=$("#lessonsGrid");
+  grid.innerHTML=LESSONS.map((L,i)=>{
+    const isSent=L.kind==="sentences";
+    const fields=L.items.map((w,j)=> isSent
+      ? `<div class="lesson-field wide"><span class="n">${j+1}.</span><textarea rows="2" data-lesson="${i}" data-j="${j}" placeholder="Запиши предложение, которое услышал…"></textarea></div>`
+      : `<div class="lesson-field"><span class="n">${j+1}.</span><input type="text" autocomplete="off" spellcheck="false" data-lesson="${i}" data-j="${j}" placeholder="пиши сюда"></div>`
+    ).join("");
+    return `<article class="lesson-card" data-lesson-card="${i}">
+      <div class="lesson-top"><div class="lesson-num">${i+1}</div>
+        <div class="lesson-head"><h3>${esc(L.title)}</h3><p>${esc(L.cls)} · ${L.items.length} заданий · живой голос учителя</p></div>
+      </div>
+      <audio controls preload="metadata" src="${LESSON_AUDIO[i]}"></audio>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn-ghost lesson-toggle" data-toggle="${i}">${i===0?"Скрыть поля для записи":"✍️ Показать поля для записи"}</button>
+        <span style="font-size:13px;color:var(--ink2)">Слушай → пауза → запись → ещё раз, если нужно</span>
+      </div>
+      <div class="lesson-body" data-body="${i}" ${i===0?"":"hidden"}>
+        <div class="lesson-inputs">${fields}</div>
+        <div class="next-row"><button class="btn-teal lesson-check" data-check="${i}">Проверить диктант ✓</button></div>
+        <div class="lesson-result" data-result="${i}"></div>
+      </div>
+    </article>`;
+  }).join("");
+  grid.querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>{
+    const i=b.dataset.toggle; const body=grid.querySelector(`[data-body="${i}"]`);
+    const open=body.hidden; body.hidden=!open;
+    b.textContent=open?"Скрыть поля для записи":"✍️ Показать поля для записи";
+  }));
+  grid.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>checkLesson(parseInt(b.dataset.check,10))));
+}
+function checkLesson(i){
+  const L=LESSONS[i]; const isSent=L.kind==="sentences";
+  let okCount=0; const rows=[];
+  L.items.forEach((target,j)=>{
+    const field=document.querySelector(`[data-lesson="${i}"][data-j="${j}"]`);
+    const val=field?field.value:"";
+    const ok=isSent? normSent(val)===normSent(target) : normWord(val)===normWord(target);
+    if(field) field.classList.add(ok?"good":"bad");
+    if(ok)okCount++;
+    let expl="",corrHTML="";
+    if(isSent){
+      const s=sByText[target]; expl=s?s.f:""; corrHTML=esc(target);
+    }else{
+      const it=lessonItemFor(target,L.topic);
+      expl=it?it.c:""; corrHTML=it?correctWordHTML({kind:"word",data:it}):esc(target);
+    }
+    rows.push(`<div class="row ${ok?"":"wrong"}">${ok?"✅":"❌"} <b>${j+1}.</b> ${!ok&&val.trim()?`<span class="your">${esc(val.trim())}</span>`:""}${corrHTML}${expl?`<span class="expl">🔍 ${esc(expl)}</span>`:""}</div>`);
+  });
+  const total=L.items.length; const pct=okCount/total;
+  const cls=pct>=0.9?"good":pct>=0.6?"mid":"bad";
+  const msg=pct>=0.9?"Блестящий диктант! 🌟":pct>=0.6?"Хороший результат — разбери ошибки ниже. 💪":"Диктант требует повтора: слушай ещё раз и читай объяснения.";
+  document.querySelector(`[data-result="${i}"]`).innerHTML=
+    `<div class="lesson-score ${cls}">${msg} Верно: ${okCount} из ${total} (${Math.round(pct*100)}%).</div><div class="lesson-rows">${rows.join("")}</div>`;
+  lessonsDone.add(i);
+  $("#lessonsDone").textContent=`Выполнено диктантов: ${lessonsDone.size} из 10`;
+  document.querySelector(`[data-result="${i}"]`).scrollIntoView({behavior:"smooth",block:"nearest"});
+  if(okCount===total) toast("🎉 Диктант №"+(i+1)+" написан без ошибок!");
+}
+
+/* ================= РЕЧЬ БРАУЗЕРА (тренажёр) ================= */
+function voiceScore(v){
+  const n=v.name.toLowerCase(); let s=0;
+  if(n.includes("natural"))s+=6; if(n.includes("neural"))s+=6;
+  if(n.includes("google"))s+=3; if(n.includes("irina")||n.includes("katya")||n.includes("anna"))s+=2;
+  if(v.lang.toLowerCase()==="ru-ru")s+=1;
+  return s;
+}
+function populateVoices(){
+  const sel=$("#voiceSelect"); if(!sel) return;
+  let voices=[]; try{ voices=("speechSynthesis" in window)?speechSynthesis.getVoices():[]; }catch(e){ voices=[]; }
+  const ru=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("ru"));
+  if(!ru.length){sel.innerHTML='<option value="">Русский голос браузера не найден</option>';return;}
+  ru.sort((a,b)=>voiceScore(b)-voiceScore(a));
+  const prev=sel.value;
+  sel.innerHTML='<option value="">Лучший голос браузера ★</option>'+ru.map((v,i)=>`<option value="${i}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+  sel.value=prev; sel._ru=ru;
+  if(!selectedVoice) selectedVoice=ru[0];
+}
+function speak(text,rateMul=1,allowTwice=false){
+  if(!("speechSynthesis" in window)){toast("В этом браузере нет текстового голоса. Попробуй Chrome или Edge.");return;}
+  const my=++state.speakToken;
+  try{speechSynthesis.cancel();}catch(e){}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="ru-RU"; u.rate=Math.max(0.5,Math.min(2,state.speed*rateMul)); u.pitch=1; u.volume=1;
+  const sel=$("#voiceSelect");
+  const idx=sel&&sel.value!==""?parseInt(sel.value,10):-1;
+  const voice=(sel&&sel._ru&&sel._ru[idx])||selectedVoice;
+  if(voice) u.voice=voice;
+  const btn=$("#playBtn"); btn.classList.add("pulsing");
+  u.onend=u.onerror=()=>{if(my===state.speakToken)btn.classList.remove("pulsing");};
+  try{speechSynthesis.speak(u);}catch(e){}
+  if(allowTwice&&state.repeatTwice){
+    u.onend=()=>{
+      if(my!==state.speakToken)return;
+      setTimeout(()=>{ if(my!==state.speakToken)return;
+        const u2=new SpeechSynthesisUtterance(text); u2.lang="ru-RU"; u2.rate=u.rate; u2.pitch=1;
+        if(voice)u2.voice=voice; u2.onend=u2.onerror=()=>btn.classList.remove("pulsing");
+        try{speechSynthesis.speak(u2);}catch(e){}
+      },650);
+    };
+  }
+}
+function currentSpeakText(){
+  if(!state.current)return "";
+  return state.current.kind==="sentence"?state.current.data.s:fullOf(state.current.data);
+}
+function splitSyllables(word){
+  const vowels="аеёиоуыэюя";
+  const w=word.toLowerCase(); const pos=[];
+  for(let i=0;i<w.length;i++) if(vowels.includes(w[i])) pos.push(i);
+  if(pos.length<=1) return word;
+  const parts=[]; let start=0;
+  for(let k=0;k<pos.length-1;k++){
+    const between=pos[k+1]-pos[k]-1;
+    let cut;
+    if(between<=1) cut=pos[k]+1; else cut=pos[k+1]-1;
+    parts.push(word.slice(start,cut)); start=cut;
+  }
+  parts.push(word.slice(start));
+  return parts.join(" ");
+}
+
+/* ================= ФИЛЬТРАЦИЯ ПУЛА ================= */
+function filteredPool(){
+  const g=state.grade, t=state.topic;
+  if(state.mode==="sentences"){
+    return S.filter(s=>g==="all"||s.g.includes(parseInt(g,10))).map(s=>({kind:"sentence",data:s}));
+  }
+  return W.filter(it=>(g==="all"||it.g.includes(parseInt(g,10)))&&(t==="all"||it.t===t)).map(it=>({kind:"word",data:it}));
+}
+function updatePoolCount(){
+  const n=filteredPool().length;
+  $("#poolCount").textContent=n+" заданий";
+  const topicName=state.mode==="sentences"?"предложения":(state.topic==="all"?"все темы":RULES[state.topic].title);
+  const gradeName=state.grade==="all"?"все классы 5–9":state.grade+" класс";
+  const modeName={choice:"«Вставь букву»",dictation:"«Пиши слово целиком»",sentences:"диктант предложений"}[state.mode];
+  $("#startDesc").textContent=`Твой раунд: ${gradeName}, тема «${topicName}», режим ${modeName}, ${state.count} заданий. Сначала звучит слово — ты слушаешь, повторяешь вслух и записываешь.`;
+  const ss=$("#selectionSummary");
+  if(ss) ss.textContent=`Выбрано: ${gradeName} · ${topicName} · ${modeName} · ${state.count} заданий`;
+  const sb=$("#startBtnTop");
+  if(sb) sb.classList.add("pulse-btn");
+}
+
+/* ================= НАСТРОЙКИ ================= */
+function updateRuleCard(){
+  const r=RULES[state.topic]||RULES.all;
+  $("#ruleTitle").textContent=r.title;
+  $("#ruleText").textContent=r.text;
+  $("#ruleTip").textContent="💡 "+r.tip;
+}
+document.querySelectorAll("#gradeChips .chip").forEach(ch=>{
+  ch.addEventListener("click",()=>{
+    document.querySelectorAll("#gradeChips .chip").forEach(c=>c.classList.remove("active"));
+    ch.classList.add("active"); state.grade=ch.dataset.grade; updatePoolCount();
+  });
+});
+document.querySelectorAll("#topicChips .chip").forEach(ch=>{
+  ch.addEventListener("click",()=>{
+    document.querySelectorAll("#topicChips .chip").forEach(c=>c.classList.remove("active"));
+    ch.classList.add("active"); state.topic=ch.dataset.topic; updateRuleCard(); updatePoolCount();
+  });
+});
+document.querySelectorAll("#modeCards .mode-card").forEach(m=>{
+  m.addEventListener("click",()=>{
+    document.querySelectorAll("#modeCards .mode-card").forEach(c=>c.classList.remove("active"));
+    m.classList.add("active"); state.mode=m.dataset.mode; updatePoolCount(); startSession();
+  });
+});
+document.querySelectorAll("#countSeg button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("#countSeg button").forEach(c=>c.classList.remove("active"));
+    b.classList.add("active"); state.count=parseInt(b.dataset.count,10); updatePoolCount();
+  });
+});
+$("#speedRange").addEventListener("input",e=>{
+  state.speed=parseFloat(e.target.value);
+  $("#speedVal").textContent=state.speed<=0.72?"Медленно 🐢":state.speed<=0.95?"Спокойно":state.speed<=1.12?"Обычно":"Бодро 🏃";
+});
+$("#repeatTwice").addEventListener("change",e=>{state.repeatTwice=e.target.checked;});
+
+/* ================= СТАТИСТИКА ================= */
+function renderStats(){
+  $("#statScore").textContent=state.score;
+  $("#statAccuracy").textContent=state.answeredCount?Math.round(state.score/state.answeredCount*100)+"%":"—";
+  $("#statStreak").textContent=state.streak+" 🔥";
+  $("#statBest").textContent=state.bestStreak;
+  $("#scoreTop").textContent=state.score+" / "+state.answeredCount;
+  const mm=$("#miniMistakes");
+  const list=state.allMistakes.slice(-8).reverse();
+  mm.innerHTML=list.length?list.map(m=>{
+    const w=m.kind==="sentence"?m.data.s:fullOf(m.data);
+    return `• <span class="corr">${esc(w.length>42?w.slice(0,42)+"…":w)}</span>`;
+  }).join("<br>"):"Пока ошибок нет. Так держать!";
+}
+
+/* ================= ИГРОВОЙ ЦИКЛ ТРЕНАЖЁРА ================= */
+function startSession(overrideQueue,fromMistakes){
+  let pool=overrideQueue||filteredPool();
+  if(!pool.length){toast("По этим настройкам заданий нет. Выбери другой класс или тему.");return;}
+  pool=shuffle(pool);
+  state.queue=fromMistakes?pool:pool.slice(0,Math.min(state.count,pool.length));
+  state.idx=0; state.score=0; state.answeredCount=0; state.streak=0; state.bestStreak=0;
+  state.mistakes=[]; if(!fromMistakes) state.allMistakes=[];
+  state.startedAt=Date.now();
+  $("#startPanel").hidden=true; $("#resultPanel").hidden=true; $("#playPanel").hidden=false;
+  $("#sessionMeta").textContent=fromMistakes?"Повторяем ошибки":"Задание 1 из "+state.queue.length;
+  const tname=state.mode==="sentences"?"Диктант предложений":(state.topic==="all"?"Все темы":RULES[state.topic].title);
+  $("#sessionSub").textContent=tname+" · "+(state.grade==="all"?"5–9 классы":state.grade+" класс");
+  renderStats(); renderItem();
+  speak(currentSpeakText(),1,true);
+  $("#trainerCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderItem(){
+  const item=state.queue[state.idx]; state.current=item; state.answered=false; state.hintShown=false;
+  $("#feedbackArea").innerHTML="";
+  $("#sessionMeta").textContent=`Задание ${state.idx+1} из ${state.queue.length}`;
+  $("#progressBar").style.width=Math.round(state.idx/state.queue.length*100)+"%";
+  const pd=$("#promptDisplay"), aa=$("#answerArea"), pq=$("#promptQ");
+  if(item.kind==="sentence"){
+    pq.textContent="Прослушай предложение и запиши его целиком";
+    pd.innerHTML='<div class="hidden-word">•••••</div>';
+    aa.innerHTML=`
+      <div class="answer-row">
+        <textarea class="answer-input" id="answerInput" rows="2" placeholder="Напиши предложение, которое услышал…"></textarea>
+      </div>
+      <div class="next-row"><button class="btn-teal" id="checkBtn">Проверить ✓</button></div>`;
+    const inp=$("#answerInput"); inp.focus();
+    $("#checkBtn").addEventListener("click",()=>checkSentence(inp.value));
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();checkSentence(inp.value);}});
+    return;
+  }
+  const it=item.data; const [l,r]=patOf(it);
+  if(state.mode==="choice"){
+    pq.textContent="Послушай слово и вставь пропущенную букву";
+    pd.innerHTML=`<div class="big-word">${esc(l)}<span class="blank-slot">?</span>${esc(r)}</div>`;
+    const opts=shuffle(it.o);
+    aa.innerHTML=`<div class="options">${opts.map(o=>`<button class="opt-btn" data-letter="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    aa.querySelectorAll(".opt-btn").forEach(b=>b.addEventListener("click",()=>checkChoice(b.dataset.letter,b)));
+  }else{
+    pq.textContent="Послушай слово и напиши его целиком";
+    const full=fullOf(it);
+    const squares=full.split("").map(ch=>ch===" "?'<i class="space"></i>':"<i>·</i>").join("");
+    pd.innerHTML=`<div class="hidden-word">?</div><div class="letter-squares">${squares}</div>`;
+    aa.innerHTML=`
+      <div class="answer-row">
+        <input class="answer-input" id="answerInput" type="text" autocomplete="off" spellcheck="false" placeholder="Напиши слово, которое услышал…">
+        <button class="btn-teal" id="checkBtn">Проверить ✓</button>
+      </div>
+      <div class="next-row"><button class="btn-ghost" id="hintBtn">👁 Подсветить шаблон слова</button></div>`;
+    const inp=$("#answerInput"); inp.focus();
+    $("#checkBtn").addEventListener("click",()=>checkDictation(inp.value));
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();checkDictation(inp.value);}});
+    $("#hintBtn").addEventListener("click",()=>{
+      state.hintShown=true;
+      pq.textContent="Шаблон слова (безударная позиция — пропуск)";
+      pd.innerHTML=`<div class="big-word">${esc(l)}<span class="blank-slot">?</span>${esc(r)}</div>`;
+      $("#hintBtn").remove();
+    });
+  }
+}
+function showFeedback(ok,mainHTML,explain){
+  const fa=$("#feedbackArea");
+  fa.innerHTML=`<div class="feedback ${ok?"good":"bad"}">
+      <span class="mark">${ok?"✅":"❌"}</span>
+      <div class="fb-main"><div>${mainHTML}</div>
+      ${explain?`<div class="explain">🔍 ${explain}</div>`:""}
+      </div>
+      <button class="btn-primary" id="nextBtn" style="padding:12px 26px;font-size:16px">${state.idx<state.queue.length-1?"Дальше →":"К результату 🏁"}</button>
+    </div>`;
+  $("#nextBtn").addEventListener("click",nextItem);
+  const nb=$("#nextBtn"); if(nb) nb.focus();
+}
+function registerAnswer(ok){
+  state.answeredCount++;
+  if(ok){state.score++; state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak);}
+  else{state.streak=0; state.mistakes.push(state.current); state.allMistakes.push(state.current);}
+  renderStats();
+}
+function checkChoice(letter,btn){
+  if(state.answered)return; state.answered=true;
+  const it=state.current.data; const ok=letter===it.a;
+  document.querySelectorAll(".opt-btn").forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.letter===it.a)b.classList.add("correct");
+    else if(b===btn)b.classList.add("wrong");
+  });
+  registerAnswer(ok);
+  const [l,r]=patOf(it);
+  $("#promptDisplay").innerHTML=`<div class="big-word">${esc(l)}<span class="correct-letter">${esc(it.a)}</span>${esc(r)}</div>`;
+  const praise=ok?["Верно! 🎉","Точно! 👏","Отличный слух! 🌟","Да, именно так! 💪"][Math.floor(Math.random()*4)]:"Не совсем. Правильная буква — «"+it.a+"».";
+  showFeedback(ok,praise,it.c);
+  if(ok) speak(fullOf(it),0.85,false);
+}
+function checkDictation(value){
+  if(state.answered)return;
+  const it=state.current.data; const full=fullOf(it);
+  if(!value.trim()){toast("Сначала напиши слово — оно уже прозвучало 🎧");return;}
+  state.answered=true;
+  const ok=normWord(value)===normWord(full);
+  const inp=$("#answerInput"); if(inp){inp.disabled=true; inp.classList.add(ok?"good":"bad"); inp.value=full;}
+  registerAnswer(ok);
+  const [l,r]=patOf(it);
+  $("#promptDisplay").innerHTML=`<div class="big-word">${esc(l)}<span class="correct-letter">${esc(it.a)}</span>${esc(r)}</div>`;
+  const praise=ok?(state.hintShown?"Верно! Но в следующий раз попробуй без подсказки 👁":"Верно! 🎉 Записано на слух без ошибок."):"Не совпало. Правильное написание показано выше.";
+  showFeedback(ok,praise,it.c);
+  if(ok) speak(full,0.85,false);
+}
+function checkSentence(value){
+  if(state.answered)return;
+  const s=state.current.data;
+  if(!value.trim()){toast("Сначала послушай и запиши предложение 🎧");return;}
+  state.answered=true;
+  const userToks=normSent(value).split(" ").filter(Boolean);
+  const corrToks=normSent(s.s).split(" ").filter(Boolean);
+  const ok=userToks.join(" ")===corrToks.join(" ");
+  const matchPct=corrToks.length?Math.round(corrToks.filter((t,i)=>userToks[i]===t).length/corrToks.length*100):0;
+  registerAnswer(ok);
+  const inp=$("#answerInput"); if(inp) inp.disabled=true;
+  let diffHTML='<div class="word-diff" style="font-size:20px;line-height:1.7;font-family:Georgia,serif">';
+  corrToks.forEach((t,i)=>{
+    const u=userToks[i];
+    if(u===t) diffHTML+=`<span class="w-right">${esc(t)}</span> `;
+    else if(u) diffHTML+=`<span class="w-wrong">${esc(u)}</span> <span class="w-right">${esc(t)}</span> `;
+    else diffHTML+=`<span class="w-right">${esc(t)}</span> `;
+  });
+  diffHTML+="</div>";
+  $("#promptDisplay").innerHTML=`<div style="max-width:680px;margin:0 auto;text-align:left">${diffHTML}</div>
+    <p style="font-size:13px;color:var(--ink2);margin-top:8px">Зелёным — верно, зачёркнутым — твоё слово, рядом с ним правильное. Пунктуация при проверке не учитывалась.</p>`;
+  const praise=ok?"Верно! Предложение записано без ошибок 🎉":`Совпало ${matchPct}% слов. Сравни с правильным вариантом и прочитай объяснение.`;
+  showFeedback(ok,praise,s.f||"");
+  if(ok) speak(s.s,0.9,false);
+}
+function nextItem(){
+  state.speakToken++;
+  if("speechSynthesis" in window) try{speechSynthesis.cancel();}catch(e){}
+  $("#playBtn").classList.remove("pulsing");
+  state.idx++;
+  if(state.idx>=state.queue.length){finishSession();return;}
+  renderItem();
+  speak(currentSpeakText(),1,true);
+}
+function finishSession(){
+  $("#playPanel").hidden=true;
+  const total=state.queue.length, okc=state.score;
+  const pct=total?okc/total:0;
+  const secs=Math.max(1,Math.round((Date.now()-state.startedAt)/1000));
+  const mm=Math.floor(secs/60), ss=String(secs%60).padStart(2,"0");
+  $("#resultStars").textContent=pct>=0.9?"★★★":pct>=0.65?"★★☆":pct>=0.4?"★☆☆":"☆☆☆";
+  $("#resultTitle").textContent=pct>=0.9?"Блестящий слух! 🌟":pct>=0.65?"Сильный результат! 👏":pct>=0.4?"Хорошее начало! 💪":"Не сдавайся — слух тренируется! 🎧";
+  $("#resultText").textContent=`Ты верно записал ${okc} из ${total} заданий. Время раунда: ${mm}:${ss}. Лучшая серия подряд: ${state.bestStreak}.`;
+  $("#resultStats").innerHTML=`
+    <div class="stat-chip"><b>${okc} / ${total}</b><span>верно</span></div>
+    <div class="stat-chip"><b>${Math.round(pct*100)}%</b><span>точность</span></div>
+    <div class="stat-chip"><b>${mm}:${ss}</b><span>время</span></div>`;
+  const rm=$("#resultMistakes");
+  if(state.mistakes.length){
+    const seen=new Set(); let items="";
+    state.mistakes.forEach(m=>{
+      const key=m.kind==="sentence"?m.data.s:fullOf(m.data);
+      if(seen.has(key))return; seen.add(key);
+      items+= m.kind==="sentence"
+        ? `<li>📖 ${esc(m.data.s)}</li>`
+        : `<li>🔤 <span class="corr">${esc(fullOf(m.data))}</span> — ${esc(m.data.c)}</li>`;
+    });
+    rm.innerHTML=`<div class="mistake-list"><h3 style="margin-top:0">⚠️ Разобрать ещё раз (${state.mistakes.length}):</h3><ul style="margin:0;padding-left:18px">${items}</ul></div>`;
+    $("#retryMistakesBtn").hidden=false;
+    $("#retryMistakesBtn").onclick=()=>startSession(state.mistakes,true);
+  }else{
+    rm.innerHTML=`<div class="mistake-list" style="text-align:center">🎉 Ошибок нет — все безударные позиции услышаны верно!</div>`;
+    $("#retryMistakesBtn").hidden=true;
+  }
+  $("#progressBar").style.width="100%";
+  $("#sessionMeta").textContent="Раунд завершён";
+  $("#sessionSub").textContent="Выбери: повторить ошибки или начать новый раунд";
+  $("#resultPanel").hidden=false;
+  $("#trainerCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ================= УПРАВЛЕНИЕ ПЛЕЕРОМ ТРЕНАЖЁРА ================= */
+$("#startBtn").addEventListener("click",()=>startSession());
+$("#startBtnTop").addEventListener("click",()=>startSession());
+$("#againBtn").addEventListener("click",()=>startSession());
+$("#printBtn").addEventListener("click",()=>window.print());
+$("#playBtn").addEventListener("click",()=>{if(state.current)speak(currentSpeakText(),1,false);});
+$("#repeatBtn").addEventListener("click",()=>{if(state.current)speak(currentSpeakText(),1,true);});
+$("#slowBtn").addEventListener("click",()=>{if(state.current)speak(currentSpeakText(),0.6,false);});
+$("#syllableBtn").addEventListener("click",()=>{
+  if(!state.current)return;
+  const text=currentSpeakText();
+  const slowed=text.split(" ").map(w=>splitSyllables(w)).join(", ");
+  speak(slowed,0.7,false);
+  toast("Проговариваю по слогам: "+slowed);
+});
+$("#stopBtn").addEventListener("click",()=>{state.speakToken++;if("speechSynthesis" in window)try{speechSynthesis.cancel();}catch(e){}$("#playBtn").classList.remove("pulsing");});
+$("#voiceSelect").addEventListener("change",e=>{
+  const idx=parseInt(e.target.value,10);
+  selectedVoice=(e.target._ru&&e.target._ru[idx])||selectedVoice;
+});
+$("#micBtn").addEventListener("click",()=>{
+  if(!state.current)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast("Твой браузер не поддерживает распознавание речи. Попробуй Chrome.");return;}
+  const rec=new SR(); rec.lang="ru-RU"; rec.interimResults=false; rec.maxAlternatives=1;
+  toast("🎙️ Слушаю… Произнеси слово вслух");
+  rec.onresult=ev=>{
+    const heard=ev.results[0][0].transcript||"";
+    const target=normWord(currentSpeakText());
+    const heardN=normWord(heard);
+    if(heardN===target){
+      toast("🎉 Произношение совпадает с услышанным словом!");
+      const inp=$("#answerInput"); if(inp&&document.activeElement!==inp){inp.value=heard;}
+    }else{
+      toast(`🔊 Я услышал: «${heard}». Попробуй ещё раз или сверься со звуком кнопкой 🔊`,4200);
+    }
+  };
+  rec.onerror=()=>toast("Не удалось распознать речь. Проверь микрофон и разрешение браузера.");
+  try{rec.start();}catch(e){toast("Микрофон сейчас недоступен.");}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&state.answered&&$("#resultPanel").hidden){
+    const nb=$("#nextBtn"); if(nb){e.preventDefault();nextItem();}
+  }
+});
+
+/* ================= ИНИЦИАЛИЗАЦИЯ ================= */
+updateRuleCard(); updatePoolCount(); renderStats(); renderLessons();
+if("speechSynthesis" in window){populateVoices(); try{speechSynthesis.onvoiceschanged=populateVoices;}catch(e){}}
+</script>
+</body>
+</html>
+>
